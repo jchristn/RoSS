@@ -3,12 +3,13 @@ namespace RoSS;
 public static class AppConsole
 {
     private static readonly object Sync = new();
+    private const string UtcTimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffffff";
 
     public static void Info(string message)
     {
         lock (Sync)
         {
-            Console.WriteLine($"[{DateTimeOffset.Now:O}] {message}");
+            Console.WriteLine($"[{UtcNowText()}] {message}");
         }
     }
 
@@ -16,7 +17,7 @@ public static class AppConsole
     {
         lock (Sync)
         {
-            Console.Error.WriteLine($"[{DateTimeOffset.Now:O}] ERROR {message}");
+            Console.Error.WriteLine($"[{UtcNowText()}] ERROR {message}");
         }
     }
 
@@ -26,7 +27,7 @@ public static class AppConsole
 
         lock (Sync)
         {
-            Console.WriteLine($"[{DateTimeOffset.Now:O}] NEW from {feedName}");
+            Console.WriteLine($"[{UtcNowText()}] NEW from {feedName}");
             Console.WriteLine();
             Console.WriteLine($"    Title: {item.Title}");
             Console.WriteLine($"    Published: {published}");
@@ -49,4 +50,6 @@ public static class AppConsole
             }
         }
     }
+
+    private static string UtcNowText() => DateTime.UtcNow.ToString(UtcTimestampFormat);
 }

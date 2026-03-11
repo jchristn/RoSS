@@ -1,0 +1,14 @@
+{
+  "Feed": {
+    "OpenAI": {
+      "Url": "https://status.openai.com/feed.rss",
+      "IntervalSeconds": 30,
+      "NotifyAlarm": false
+    },
+    "Claude": {
+      "Url": "https://status.claude.com/history.rss",
+      "IntervalSeconds": 30,
+      "NotifyAlarm": false
+    }
+  }
+}
