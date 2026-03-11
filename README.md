@@ -28,6 +28,45 @@ dotnet run --project src\RoSS\RoSS.csproj -- --config src\ross.json
 
 You can also run without `--config`; RoSS will try common default locations for `ross.json`.
 
+## Install As dotnet Tool (`ross`)
+
+From the repo root:
+
+1. Pack the tool:
+
+```powershell
+dotnet pack src\RoSS\RoSS.csproj -c Release -o .\nupkg
+```
+
+2. Install globally from the local package source:
+
+```powershell
+dotnet tool install --global --add-source .\nupkg RoSS
+```
+
+3. Run it from any shell:
+
+```powershell
+ross
+```
+
+Useful follow-ups:
+
+- Reinstall after code changes:
+
+```powershell
+dotnet pack src\RoSS\RoSS.csproj -c Release -o .\nupkg
+dotnet tool update --global --add-source .\nupkg RoSS
+```
+
+- Uninstall:
+
+```powershell
+dotnet tool uninstall --global RoSS
+```
+
+If `ross` is not recognized, open a new shell so your PATH refreshes.
+
 ## First Start Behavior
 
 If the config file does not exist, RoSS creates one with default feeds:
