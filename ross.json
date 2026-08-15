@@ -3,12 +3,12 @@
     "OpenAI": {
       "Url": "https://status.openai.com/feed.rss",
       "IntervalSeconds": 30,
-      "NotifyAlarm": false
+      "NotifyAlarm": true
     },
     "Claude": {
       "Url": "https://status.claude.com/history.rss",
       "IntervalSeconds": 30,
-      "NotifyAlarm": false
+      "NotifyAlarm": true
     }
   }
 }
