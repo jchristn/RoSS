@@ -17,7 +17,10 @@ RoSS is a .NET console app that monitors RSS/Atom feeds and prints new items as 
 
 - `src/RoSS.sln` - solution
 - `src/RoSS/` - main console app
-- `src/RoSS.Tests/` - xUnit tests
+- `src/Test.Shared/` - central source of truth for tests (Touchstone descriptors)
+- `src/Test.Automated/` - Touchstone CLI test runner
+- `src/Test.Xunit/` - Touchstone xUnit adapter
+- `src/Test.Nunit/` - Touchstone NUnit adapter
 - `src/ross.json` - feed configuration file
 
 ## Run
@@ -138,6 +141,34 @@ New item logs are printed like:
 
 ## Test
 
+Tests are built on [Touchstone](https://www.nuget.org/packages/Touchstone.Core): every test case
+is defined once as a runner-agnostic descriptor in `src/Test.Shared` and then executed by three
+interchangeable hosts, so coverage is identical no matter how you run it.
+
+- `Test.Shared` - the single source of truth; all suites and cases live here.
+- `Test.Automated` - a standalone Touchstone CLI runner (console output + optional JSON export).
+- `Test.Xunit` - runs the same descriptors under xUnit via `dotnet test`.
+- `Test.Nunit` - runs the same descriptors under NUnit via `dotnet test`.
+
+Run everything under xUnit and NUnit:
+
 ```powershell
 dotnet test src\RoSS.sln
 ```
+
+Run the standalone Touchstone CLI runner (tabular pass/fail/skip output, non-zero exit on failure):
+
+```powershell
+dotnet run --project src\Test.Automated\Test.Automated.csproj
+```
+
+Optionally export results as JSON, or append an intentionally failing case to see failure rendering:
+
+```powershell
+dotnet run --project src\Test.Automated\Test.Automated.csproj -- --results results.json
+dotnet run --project src\Test.Automated\Test.Automated.csproj -- --fail
+```
+
+The suites cover the whole library - CLI option parsing, configuration loading and validation,
+default-config bootstrap, RSS/Atom fetching and parsing (via an in-memory HTTP stub), console
+output formatting, and the record models - in both positive and negative cases.
