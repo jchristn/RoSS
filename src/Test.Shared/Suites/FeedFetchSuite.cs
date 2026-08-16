@@ -89,6 +89,18 @@ public static class FeedFetchSuite
                 TestAssert.Equal(new DateTimeOffset(2026, 1, 5, 0, 0, 0, TimeSpan.Zero), TestAssert.NotNull(item.PublishedAt));
             }),
 
+            AsyncCase("AtomEntryWithoutLinkYieldsEmptyLink", "Atom entry with no link element => empty link, id/title kept", async ct =>
+            {
+                using HttpClient client = StubHttpMessageHandler.ClientReturning(HttpStatusCode.OK, FeedSamples.AtomNoLink);
+                FeedReadResult result = await FeedReader.TryFetchItemsAsync(client, Feed, ct);
+
+                TestAssert.True(result.Success);
+                FeedItem item = TestAssert.NotNull(result.Items.SingleOrDefault());
+                TestAssert.Equal(string.Empty, item.Link);
+                TestAssert.Equal("atom-nolink", item.Id);
+                TestAssert.Equal("No link entry", item.Title);
+            }),
+
             AsyncCase("UnknownRootYieldsNoItems", "non-feed root element => empty success", async ct =>
             {
                 using HttpClient client = StubHttpMessageHandler.ClientReturning(HttpStatusCode.OK, FeedSamples.UnknownRoot);

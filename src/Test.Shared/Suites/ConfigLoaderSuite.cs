@@ -157,6 +157,15 @@ public static class ConfigLoaderSuite
                 TestAssert.Count(2, result.Errors);
             }),
 
+            Case("NullFeedEntrySkipped", "a feed whose value is JSON null is skipped as invalid", () =>
+            {
+                ConfigLoadResult result = ConfigLoader.Parse(
+                    """{ "Feed": { "nullentry": null, "ok": { "Url": "https://valid.example/feed" } } }""", 30);
+                TestAssert.Count(1, result.Feeds);
+                TestAssert.Equal("ok", result.Feeds[0].Name);
+                TestAssert.Contains(result.Errors, e => e.Contains("nullentry", StringComparison.OrdinalIgnoreCase));
+            }),
+
             Case("MissingUrlSkipped", "a feed with no Url is skipped", () =>
             {
                 ConfigLoadResult result = ConfigLoader.Parse(

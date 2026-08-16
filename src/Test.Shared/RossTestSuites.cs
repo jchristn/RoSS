@@ -30,6 +30,7 @@ public static class RossTestSuites
                 ConfigBootstrapSuite.Create(),
                 FeedReaderSuite.Create(),
                 FeedFetchSuite.Create(),
+                FeedMonitorSuite.Create(),
                 AppConsoleSuite.Create(),
                 ModelsSuite.Create(),
             ];

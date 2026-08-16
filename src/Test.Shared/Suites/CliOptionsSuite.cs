@@ -108,6 +108,20 @@ public static class CliOptionsSuite
                 TestAssert.Equal("second.json", options.ConfigPath);
             }),
 
+            Case("ConfigFlagConsumesNextTokenVerbatim", "--config takes the following token as-is, even if dash-like", () =>
+            {
+                CliOptions options = CliOptions.Parse(["--config", "-weird-name"]);
+                TestAssert.Equal("-weird-name", options.ConfigPath);
+                TestAssert.False(options.ShowUsage);
+            }),
+
+            Case("LaterPositionalOverridesEarlier", "a second bare token overrides the first positional path", () =>
+            {
+                CliOptions options = CliOptions.Parse(["first.json", "second.json"]);
+                TestAssert.Equal("second.json", options.ConfigPath);
+                TestAssert.False(options.ShowUsage);
+            }),
+
             Case("EnvVarProvidesDefaultInterval", "env var sets the default interval", () =>
                 TestEnvironment.WithIntervalEnvVar("77", () =>
                 {

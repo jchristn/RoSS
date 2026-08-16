@@ -170,5 +170,6 @@ dotnet run --project src\Test.Automated\Test.Automated.csproj -- --fail
 ```
 
 The suites cover the whole library - CLI option parsing, configuration loading and validation,
-default-config bootstrap, RSS/Atom fetching and parsing (via an in-memory HTTP stub), console
-output formatting, and the record models - in both positive and negative cases.
+default-config bootstrap, RSS/Atom fetching and parsing (via an in-memory HTTP stub), the
+per-feed monitoring loop (baseline, new-item detection, dedup, alarm, and failure/backoff),
+console output formatting, and the record models - in both positive and negative cases.

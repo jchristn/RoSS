@@ -30,6 +30,39 @@ public static class FeedSamples
         """;
 
     /// <summary>
+    /// A well-formed RSS 2.0 document with a single item (guid-1). Used as a monitoring
+    /// baseline so that <see cref="Rss"/> (which adds guid-2) presents exactly one new item.
+    /// </summary>
+    public const string RssSingleItem = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0">
+          <channel>
+            <title>Example Status</title>
+            <item>
+              <title>First incident</title>
+              <link>https://example.com/incident/1</link>
+              <guid>guid-1</guid>
+              <pubDate>2026-03-11T15:42:44Z</pubDate>
+            </item>
+          </channel>
+        </rss>
+        """;
+
+    /// <summary>
+    /// An Atom entry with no link element at all, exercising the reader's empty-link fallback.
+    /// </summary>
+    public const string AtomNoLink = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <title>No link entry</title>
+            <id>atom-nolink</id>
+            <updated>2026-02-02T00:00:00Z</updated>
+          </entry>
+        </feed>
+        """;
+
+    /// <summary>
     /// An RSS item that omits title, link, guid and has an unparseable pubDate,
     /// exercising the reader's fallback defaults.
     /// </summary>
